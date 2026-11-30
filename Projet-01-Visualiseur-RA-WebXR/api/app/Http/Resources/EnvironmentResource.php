@@ -73,9 +73,17 @@ class EnvironmentResource extends JsonResource
             return null;
         }
 
-        return URL::signedRoute('environments.assets.show', [
+        // ⚠️ Les assets sont servis « immuables, 1 an ». Le nom du fichier ne
+        // changeant pas quand la salle est régénérée, l'empreinte de son
+        // contenu entre dans l'URL : sans elle, un navigateur qui a déjà
+        // visité garderait l'ancienne salle pendant un an.
+        $absolu = storage_path('app/assets3d/'.$chemin);
+        $version = is_file($absolu) ? substr(hash_file('xxh3', $absolu), 0, 12) : null;
+
+        return URL::signedRoute('environments.assets.show', array_filter([
             'slug' => $this->slug,
             'fichier' => basename($chemin),
-        ]);
+            'v' => $version,
+        ]));
     }
 }
