@@ -75,7 +75,7 @@ export default function MiniCarte({ environnement, points, termines }: Props) {
       </div>
 
       <svg width={l} height={p} viewBox={`0 0 ${l} ${p}`} style={styles.plan} role="img" aria-label="Plan de la salle">
-        <rect x={0} y={0} width={l} height={p} rx={4} fill="rgb(15 23 42 / 0.55)" stroke="rgb(148 163 184 / 0.35)" />
+        <rect x={0} y={0} width={l} height={p} rx={4} fill="var(--surface-douce)" stroke="rgb(148 163 184 / 0.35)" />
 
         {points.map((poste) => {
           const { cx, cy } = versEcran(poste.position3d.x, poste.position3d.z)
@@ -98,13 +98,13 @@ export default function MiniCarte({ environnement, points, termines }: Props) {
               {/* Cible de clic généreuse : une pastille de 6 px est intouchable au doigt */}
               <circle cx={cx} cy={cy} r={13} fill="transparent" />
 
-              {vise && <circle cx={cx} cy={cy} r={10} fill="none" stroke="#38bdf8" strokeWidth={1.5} />}
+              {vise && <circle cx={cx} cy={cy} r={10} fill="none" stroke="var(--accent)" strokeWidth={1.5} />}
 
               <circle
                 cx={cx}
                 cy={cy}
                 r={poste.required ? 6 : 5}
-                fill={fait ? couleur : 'rgb(15 23 42 / 0.9)'}
+                fill={fait ? couleur : 'var(--surface)'}
                 stroke={couleur}
                 strokeWidth={poste.required ? 2 : 1.4}
                 strokeDasharray={poste.required ? undefined : '2 2'}
@@ -114,7 +114,7 @@ export default function MiniCarte({ environnement, points, termines }: Props) {
                 <path
                   d={`M ${cx - 2.6} ${cy} l 1.9 2 l 3.4 -3.8`}
                   fill="none"
-                  stroke="#0b1220"
+                  stroke="var(--surface)"
                   strokeWidth={1.6}
                   strokeLinecap="round"
                 />
@@ -129,8 +129,8 @@ export default function MiniCarte({ environnement, points, termines }: Props) {
 
         {/* Le joueur, avec son cône de vision */}
         <g transform={`translate(${moi.cx} ${moi.cy}) rotate(${180 - joueur.lacet})`}>
-          <path d="M 0 0 L -9 -17 A 19 19 0 0 1 9 -17 Z" fill="rgb(56 189 248 / 0.22)" />
-          <circle r={4} fill="#38bdf8" stroke="#0b1220" strokeWidth={1.2} />
+          <path d="M 0 0 L -9 -17 A 19 19 0 0 1 9 -17 Z" fill="var(--accent-fond)" />
+          <circle r={4} fill="var(--accent)" stroke="var(--surface)" strokeWidth={1.2} />
         </g>
       </svg>
 

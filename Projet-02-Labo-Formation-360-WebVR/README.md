@@ -99,6 +99,32 @@ moteur de rendu.
 
 ## Démarrer en local
 
+### macOS / Linux
+
+Prérequis : PHP ≥ 8.3 et Composer (par exemple via Laravel Herd), Node ≥ 20.
+
+```bash
+# 1. Backend (mutualisé avec le Projet 01) — première fois seulement
+cd ../Projet-01-Visualiseur-RA-WebXR/api
+composer install
+cp .env.example .env && php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 1 bis. Lancer le backend (terminal dédié)
+php artisan serve --port=8000
+
+# 2. Front (autre terminal)
+cd ../../Projet-02-Labo-Formation-360-WebVR/lab
+npm install                  # première fois seulement
+npm run dev                  # https://localhost:5174
+```
+
+Les assets de la salle sont versionnés dans le stockage du Projet 01 ; `npm run blocking:generer`
+et `npm run assets:generer` ne servent que s'ils manquent.
+
+### Windows
+
 ```powershell
 # 1. Backend (mutualisé avec le Projet 01)
 C:\tools\php83\php.exe "../Projet-01-Visualiseur-RA-WebXR/api/artisan" serve --port=8000

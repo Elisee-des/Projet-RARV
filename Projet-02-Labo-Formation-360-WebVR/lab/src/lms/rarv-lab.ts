@@ -95,7 +95,7 @@ export class RarvLab extends HTMLElement {
           border: 1px solid rgb(148 163 184 / 0.3);
           border-radius: 12px;
           overflow: hidden;
-          background: #0b1220;
+          background: #f1f5f9;
         }
         iframe { width: 100%; height: 100%; border: 0; display: block; }
       </style>

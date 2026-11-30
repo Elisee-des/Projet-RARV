@@ -126,7 +126,7 @@ const styles: Record<string, React.CSSProperties> = {
     margin: 0,
     padding: '7px 10px',
     borderRadius: 8,
-    background: 'rgb(56 189 248 / 0.12)',
+    background: 'var(--accent-fond)',
     fontSize: 12,
     lineHeight: 1.5,
   },

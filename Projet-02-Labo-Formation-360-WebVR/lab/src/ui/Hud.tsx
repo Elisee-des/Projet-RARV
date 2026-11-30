@@ -192,7 +192,7 @@ function Ligne({
     etat === 'ok'
       ? 'var(--ok)'
       : etat === 'alerte'
-        ? '#fbbf24'
+        ? 'var(--alerte)'
         : etat === 'erreur'
           ? 'var(--erreur)'
           : 'var(--texte)'
@@ -234,7 +234,7 @@ const styles: Record<string, React.CSSProperties> = {
     margin: '8px 0 0',
     padding: '6px 9px',
     borderRadius: 7,
-    background: 'rgb(56 189 248 / 0.14)',
+    background: 'var(--accent-fond)',
     fontSize: 12,
   },
   section: { marginTop: 12 },
@@ -249,7 +249,7 @@ const styles: Record<string, React.CSSProperties> = {
   ligne: { display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5, padding: '1px 0' },
   cle: { color: 'var(--texte-doux)' },
   valeur: { fontVariantNumeric: 'tabular-nums', textAlign: 'right' },
-  alerte: { margin: '4px 0', fontSize: 11.5, lineHeight: 1.5, color: '#fbbf24' },
+  alerte: { margin: '4px 0', fontSize: 11.5, lineHeight: 1.5, color: 'var(--alerte)' },
   bouton: {
     marginTop: 10,
     width: '100%',
@@ -268,7 +268,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 8,
     border: 'none',
     background: 'var(--accent)',
-    color: '#06202e',
+    color: 'var(--texte-sur-accent)',
     fontSize: 12.5,
     fontWeight: 600,
     cursor: 'pointer',

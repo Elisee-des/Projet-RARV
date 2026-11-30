@@ -155,7 +155,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'grid',
     placeItems: 'center',
     padding: 20,
-    background: 'rgb(2 6 16 / 0.74)',
+    background: 'var(--voile)',
     backdropFilter: 'blur(3px)',
     zIndex: 25,
   },
@@ -166,7 +166,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: 'column',
     borderRadius: 14,
     border: '1px solid var(--bordure)',
-    background: '#0f172a',
+    background: 'var(--surface)',
     outline: 'none',
   },
   entete: {

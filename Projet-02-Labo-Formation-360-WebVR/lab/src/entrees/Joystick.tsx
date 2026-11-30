@@ -131,7 +131,7 @@ const styles: Record<string, React.CSSProperties> = {
     height: RAYON_BASE * 2,
     borderRadius: '50%',
     border: '2px solid rgb(56 189 248 / 0.45)',
-    background: 'rgb(15 23 42 / 0.35)',
+    background: 'var(--surface-douce)',
     pointerEvents: 'none',
   },
   poignee: {

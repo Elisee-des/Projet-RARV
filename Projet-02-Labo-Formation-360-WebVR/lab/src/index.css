@@ -1,17 +1,54 @@
+/* Thème clair par défaut ; le sombre s'active via data-theme="dark" sur <html>
+   (voir src/etat/theme.ts). */
 :root {
+  --fond: #f1f5f9;
+  --fond-panneau: rgb(255 255 255 / 0.9);
+  --fond-barre: rgb(255 255 255 / 0.92);
+  --fond-code: #e9eef4;
+  --surface: #ffffff;
+  --surface-douce: rgb(255 255 255 / 0.75);
+  --voile: rgb(15 23 42 / 0.45);
+  --bordure: rgb(100 116 139 / 0.3);
+  --texte: #0f172a;
+  --texte-doux: #475569;
+  --accent: #0369a1;
+  --accent-fond: rgb(3 105 161 / 0.1);
+  --accent-bordure: rgb(3 105 161 / 0.35);
+  --texte-sur-accent: #ffffff;
+  --ok: #15803d;
+  --ok-fond: rgb(21 128 61 / 0.07);
+  --texte-sur-ok: #ffffff;
+  --erreur: #b91c1c;
+  --alerte: #b45309;
+
+  color-scheme: light;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+:root[data-theme='dark'] {
   --fond: #0b1220;
   --fond-panneau: rgb(15 23 42 / 0.82);
+  --fond-barre: rgb(11 18 32 / 0.92);
+  --fond-code: rgb(2 6 16 / 0.65);
+  --surface: #0f172a;
+  --surface-douce: rgb(15 23 42 / 0.5);
+  --voile: rgb(2 6 16 / 0.82);
   --bordure: rgb(148 163 184 / 0.25);
   --texte: #e2e8f0;
   --texte-doux: #94a3b8;
   --accent: #38bdf8;
+  --accent-fond: rgb(56 189 248 / 0.13);
+  --accent-bordure: rgb(56 189 248 / 0.35);
+  --texte-sur-accent: #06202e;
   --ok: #4ade80;
+  --ok-fond: rgb(74 222 128 / 0.07);
+  --texte-sur-ok: #06210f;
   --erreur: #f87171;
+  --alerte: #fbbf24;
 
   color-scheme: dark;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  color: var(--texte);
-  background-color: var(--fond);
 }
 
 * {

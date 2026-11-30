@@ -5,9 +5,12 @@ import {
   LuChartNoAxesColumn,
   LuGraduationCap,
   LuHouse,
+  LuMoon,
   LuRadio,
+  LuSun,
 } from 'react-icons/lu'
 import type { IconType } from 'react-icons'
+import { useTheme } from '../etat/theme'
 
 interface Lien {
   vers: string
@@ -44,6 +47,9 @@ const LIENS: Lien[] = [
 ]
 
 export default function Navbar() {
+  const { theme, basculer } = useTheme()
+  const versSombre = theme === 'clair'
+
   return (
     /*
       Les `className` ci-dessous n'ont pas de style par défaut : ils servent
@@ -80,6 +86,16 @@ export default function Navbar() {
           </NavLink>
         ))}
       </nav>
+
+      <button
+        type="button"
+        onClick={basculer}
+        style={styles.bascule}
+        title={versSombre ? 'Passer en thème sombre' : 'Passer en thème clair'}
+        aria-label={versSombre ? 'Passer en thème sombre' : 'Passer en thème clair'}
+      >
+        {versSombre ? <LuMoon size={16} aria-hidden="true" /> : <LuSun size={16} aria-hidden="true" />}
+      </button>
     </header>
   )
 }
@@ -100,7 +116,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 16,
     padding: '0 16px',
     borderBottom: '1px solid var(--bordure)',
-    background: 'rgb(11 18 32 / 0.92)',
+    background: 'var(--fond-barre)',
     backdropFilter: 'blur(10px)',
     zIndex: 50,
   },
@@ -134,9 +150,21 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 12.5,
     whiteSpace: 'nowrap',
   },
+  bascule: {
+    flexShrink: 0,
+    display: 'grid',
+    placeItems: 'center',
+    width: 34,
+    height: 34,
+    borderRadius: 8,
+    border: '1px solid var(--bordure)',
+    background: 'transparent',
+    color: 'var(--texte-doux)',
+    cursor: 'pointer',
+  },
   lienActif: {
     color: 'var(--texte)',
-    background: 'rgb(56 189 248 / 0.14)',
-    borderColor: 'rgb(56 189 248 / 0.35)',
+    background: 'var(--accent-fond)',
+    borderColor: 'var(--accent-bordure)',
   },
 }

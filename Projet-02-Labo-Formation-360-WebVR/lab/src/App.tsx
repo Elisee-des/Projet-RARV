@@ -31,6 +31,7 @@ import IndicateursHorsChamp from './ui/IndicateursHorsChamp'
 import ActiviteOuverte from './ui/ActiviteOuverte'
 
 import HudApprenant from './ui/HudApprenant'
+import { FOND_SCENE, useTheme } from './etat/theme'
 import Reprise from './ui/Reprise'
 import EcranFin from './ui/EcranFin'
 
@@ -64,6 +65,7 @@ type EtatSeance =
 type Journal = ReturnType<typeof creerJournal>
 
 export default function App() {
+  const fondScene = FOND_SCENE[useTheme((etat) => etat.theme)]
   const [etat, setEtat] = useState<EtatSeance>({ statut: 'chargement' })
   const [graphe, setGraphe] = useState<GrapheScene | null>(null)
   const [diagnostic, setDiagnostic] = useState<Diagnostic | null>(null)
@@ -441,8 +443,8 @@ export default function App() {
           })
         }}
       >
-        <color attach="background" args={['#0b1220']} />
-        <fog attach="fog" args={['#0b1220', 18, 42]} />
+        <color attach="background" args={[fondScene]} />
+        <fog attach="fog" args={[fondScene, 18, 42]} />
 
         <Suspense fallback={null}>
           <Labo environnement={environnement} urlScene={urlScene} onGraphePret={surGraphePret} />

@@ -4,11 +4,17 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Atelier de maintenance industrielle — environnement de formation 3D navigable dans le navigateur."
     />
+    <script>
+      // Thème mémorisé appliqué avant le premier rendu (clair par défaut) — voir src/etat/theme.ts
+      try {
+        if (localStorage.getItem('labo-theme') === 'sombre') document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
     <title>Atelier de maintenance — Laboratoire de formation 360°</title>
   </head>
   <body>

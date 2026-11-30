@@ -434,7 +434,7 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.45,
     cursor: 'pointer',
   },
-  optionCochee: { borderColor: 'var(--accent)', background: 'rgb(56 189 248 / 0.12)' },
+  optionCochee: { borderColor: 'var(--accent)', background: 'var(--accent-fond)' },
   case: { marginTop: 3, accentColor: 'var(--accent)', flexShrink: 0 },
 
   navigation: { display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap' },
@@ -445,7 +445,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 8,
     border: 'none',
     background: 'var(--accent)',
-    color: '#06202e',
+    color: 'var(--texte-sur-accent)',
     fontSize: 13,
     fontWeight: 600,
     cursor: 'pointer',

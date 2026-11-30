@@ -196,7 +196,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'grid',
     placeItems: 'center',
     padding: 20,
-    background: 'rgb(2 6 16 / 0.86)',
+    background: 'var(--voile)',
     zIndex: 27,
   },
   boite: {
@@ -206,7 +206,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '22px 24px',
     borderRadius: 14,
     border: '1px solid var(--bordure)',
-    background: '#0f172a',
+    background: 'var(--surface)',
   },
   surTitre: {
     margin: 0,
@@ -246,7 +246,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 9,
     border: 'none',
     background: 'var(--ok)',
-    color: '#06210f',
+    color: 'var(--texte-sur-ok)',
     fontSize: 13.5,
     fontWeight: 600,
     cursor: 'pointer',

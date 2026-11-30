@@ -102,7 +102,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '3px 8px',
     borderRadius: 999,
     border: '1px solid',
-    background: 'rgb(15 23 42 / 0.72)',
+    background: 'var(--fond-panneau)',
     backdropFilter: 'blur(4px)',
     fontSize: 11,
     color: 'var(--texte)',
