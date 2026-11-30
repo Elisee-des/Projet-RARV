@@ -4,14 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/labo/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Atelier de maintenance industrielle — environnement de formation 3D navigable dans le navigateur."
     />
+    <script>
+      // Thème mémorisé appliqué avant le premier rendu (clair par défaut) — voir src/etat/theme.ts
+      try {
+        if (localStorage.getItem('labo-theme') === 'sombre') document.documentElement.dataset.theme = 'dark'
+      } catch (e) {}
+    </script>
     <title>Atelier de maintenance — Laboratoire de formation 360°</title>
-    <script type="module" crossorigin src="/labo/assets/index-DCY7m_Pz.js"></script>
-    <link rel="stylesheet" crossorigin href="/labo/assets/index-CwffQ1ny.css">
+    <script type="module" crossorigin src="/labo/assets/index-BkdGBIHG.js"></script>
+    <link rel="stylesheet" crossorigin href="/labo/assets/index-DZJgC8fX.css">
   </head>
   <body>
     <div id="root"></div>
